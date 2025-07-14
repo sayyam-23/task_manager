@@ -6,7 +6,7 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
 public class TaskTest {
-    
+
     @BeforeEach
     void runBefore() {
 
@@ -15,5 +15,6 @@ public class TaskTest {
     @Test
     void sampleTest() {
         assertTrue(true);
+       
     }
 }
