@@ -1,47 +1,57 @@
 package ca.ubc.cpsc210.bank.model;
 
+import java.util.ArrayList;
 import java.util.List;
 
 // Represents a list of tasks 
 
 public class TaskList {
+    private List<Task> tasks;
 
     // EFFECTS: constructs an empty task list
     public TaskList() {
-        // stub
+        tasks = new ArrayList<>();
     }
 
     // MODIFIES: this
     // EFFECTS: adds a task to the list
     public void addTask(Task t) {
-        // stub
+        tasks.add(t);
     }
 
     // MODIFIES: this
     // EFFECTS: removes the task at the given index, if valid
     public void removeTask(int index) {
-        // stub
+        if (index >= 0 && index < tasks.size()) {
+            tasks.remove(index);
+        }
     }
 
     // MODIFIES: this
     // EFFECTS: marks task at index complete, if valid
     public void markTaskComplete(int index) {
-       
+        if (index >= 0 && index < tasks.size()) {
+            tasks.get(index).markComplete();
+        }
     }
 
     // EFFECTS: returns the list of tasks
     public List<Task> getTasks() {
-        return null;
+        return tasks;
     }
 
     // EFFECTS: returns the number of completed tasks
     public int countCompleted() {
-        return 0; 
+        int count = 0;
+        for (Task t : tasks) {
+            if (t.isCompleted()) count++;
+        }
+        return count; 
     }
 
     // EFFECTS: returns the number of incomplete tasks
     public int countIncomplete() {
-        return 0; 
+        return tasks.size() - countCompleted(); 
     }
 
 }
