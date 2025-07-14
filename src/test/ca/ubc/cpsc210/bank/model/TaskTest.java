@@ -27,8 +27,8 @@ public class TaskTest {
 
     @Test
     public void testToString() {
-        assertEquals("[ ] Finish lab", task.toString());
+        assertEquals("[ ] Finish Lab", task.toString());
         task.markComplete();
-        assertEquals("[✓] Finish lab", task.toString());
+        assertEquals("[✓] Finish Lab", task.toString());
     }
 }
