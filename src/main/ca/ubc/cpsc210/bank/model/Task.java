@@ -1,5 +1,9 @@
 package ca.ubc.cpsc210.bank.model;
 
+import org.json.JSONObject;
+import org.json.JSONArray;
+
+
 // Represents an account having an id, owner name and balance (in dollars)
 public class Task {
     private String description;
@@ -33,6 +37,14 @@ public class Task {
     public String toString() {
         return (completed ? "[✓] " : "[ ] ") + description; 
     }
+
+    public JSONObject toJson() {
+        JSONObject json = new JSONObject();
+        json.put("description", description);
+        json.put("completed", completed);
+        return json;
+    }
+    
 }
    
 

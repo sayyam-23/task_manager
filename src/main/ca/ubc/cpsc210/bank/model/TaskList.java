@@ -2,6 +2,9 @@ package ca.ubc.cpsc210.bank.model;
 
 import java.util.ArrayList;
 import java.util.List;
+import org.json.JSONObject;
+import org.json.JSONArray;
+
 
 // Represents a list of tasks 
 
@@ -53,5 +56,19 @@ public class TaskList {
     public int countIncomplete() {
         return tasks.size() - countCompleted(); 
     }
+
+    public JSONObject toJson() {
+        JSONObject json = new JSONObject();
+        JSONArray jsonArray = new JSONArray();
+    
+        for (Task t : tasks) {
+            jsonArray.put(t.toJson());  // use the Task's toJson method
+        }
+    
+        json.put("tasks", jsonArray);
+        return json;
+    }
+    
+
 
 }
