@@ -104,27 +104,26 @@ public class TaskApp {
         System.out.println("Completed tasks: " + taskList.countCompleted());
         System.out.println("Incomplete tasks: " + taskList.countIncomplete());
     }
+
     private void saveTasks() {
-    JsonWriter writer = new JsonWriter("./data/tasks.json");
-    try {
-        writer.open();
-        writer.write(taskList);
-        writer.close();
-        System.out.println("Tasks successfully saved.");
-    } catch (IOException e) {
-        System.out.println("Failed to save tasks.");
+        JsonWriter writer = new JsonWriter("./data/tasks.json");
+        try {
+            writer.write(taskList);  // no open/close needed
+            System.out.println("Tasks successfully saved.");
+        } catch (RuntimeException e) {
+            System.out.println("Failed to save tasks.");
+        }
     }
-}
+    
 
-private void loadTasks() {
-    JsonReader reader = new JsonReader("./data/tasks.json");
-    try {
-        taskList = reader.read();
-        System.out.println("Tasks successfully loaded.");
-    } catch (IOException e) {
-        System.out.println("Failed to load tasks.");
+    private void loadTasks() {
+        JsonReader reader = new JsonReader("./data/tasks.json");
+        try {
+            taskList = reader.read();
+            System.out.println("Tasks successfully loaded.");
+        } catch (IOException e) {
+            System.out.println("Failed to load tasks.");
+        }
     }
-}
-
 
 }

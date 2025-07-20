@@ -62,13 +62,25 @@ public class TaskList {
         JSONArray jsonArray = new JSONArray();
     
         for (Task t : tasks) {
-            jsonArray.put(t.toJson());  // use the Task's toJson method
+            jsonArray.put(t.toJson());  
         }
     
         json.put("tasks", jsonArray);
         return json;
     }
-    
+      // EFFECTS: parses a TaskList from the given JSON object
+      public static TaskList fromJson(JSONObject json) {
+        TaskList taskList = new TaskList();
+        JSONArray taskArray = json.getJSONArray("tasks");
+
+        for (Object obj : taskArray) {
+            JSONObject taskJson = (JSONObject) obj;
+            Task task = Task.fromJson(taskJson);
+            taskList.addTask(task);
+        }
+
+        return taskList;
+    }
 
 
 }

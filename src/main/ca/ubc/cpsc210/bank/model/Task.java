@@ -1,7 +1,7 @@
 package ca.ubc.cpsc210.bank.model;
 
 import org.json.JSONObject;
-import org.json.JSONArray;
+
 
 
 // Represents an account having an id, owner name and balance (in dollars)
@@ -44,6 +44,19 @@ public class Task {
         json.put("completed", completed);
         return json;
     }
+    // EFFECTS: parses a Task from the given JSON object
+    public static Task fromJson(JSONObject json) {
+        String description = json.getString("description");
+        boolean completed = json.getBoolean("completed");
+
+        Task task = new Task(description);
+        if (completed) {
+            task.markComplete();
+        }
+        return task;
+    }
+
+    
     
 }
    
