@@ -107,10 +107,10 @@ public class TaskManagerGUI extends JFrame implements ActionListener {
         mainPanel.add(new JScrollPane(taskJList), BorderLayout.CENTER);
 
         JPanel bottomPanel = new JPanel();
-        JButton markCompleteButton = new JButton("Mark Complete");
-        JButton removeButton = new JButton("Remove Task");
-        JButton saveButton = new JButton("Save");
-        JButton loadButton = new JButton("Load");
+        JButton markCompleteButton = new JButton("✅ Complete Task");
+        JButton removeButton = new JButton("🗑 Delete Task");
+        JButton saveButton = new JButton("💾 Save");
+        JButton loadButton = new JButton("📂 Load");
 
         markCompleteButton.setActionCommand("mark");
         removeButton.setActionCommand("remove");
