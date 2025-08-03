@@ -12,7 +12,7 @@ public class TaskTest {
     public void setup() {
         task = new Task("Finish Lab");
 
-    }
+    } 
 
     @Test
     public void testConstructor() {
