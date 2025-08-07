@@ -2,8 +2,6 @@ package ca.ubc.cpsc210.bank.model;
 
 import org.json.JSONObject;
 
-
-
 // Represents an account having an id, owner name and balance (in dollars)
 public class Task {
     private String description;
@@ -19,12 +17,12 @@ public class Task {
 
     // EFFECTS: returns task description
     public String getDescription() {
-        return description; 
+        return description;
     }
 
     // EFFECTS: returns true if task is completed
     public boolean isCompleted() {
-        return completed; 
+        return completed;
     }
 
     // MODIFIES: this
@@ -35,7 +33,7 @@ public class Task {
 
     // EFFECTS: returns a string representation of the task
     public String toString() {
-        return (completed ? "[✓] " : "[ ] ") + description; 
+        return (completed ? "[✓] " : "[ ] ") + description;
     }
 
     public JSONObject toJson() {
@@ -44,6 +42,7 @@ public class Task {
         json.put("completed", completed);
         return json;
     }
+
     // EFFECTS: parses a Task from the given JSON object
     public static Task fromJson(JSONObject json) {
         String description = json.getString("description");
@@ -56,8 +55,4 @@ public class Task {
         return task;
     }
 
-    
-    
 }
-   
-

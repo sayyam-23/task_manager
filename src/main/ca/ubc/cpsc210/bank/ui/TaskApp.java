@@ -108,13 +108,12 @@ public class TaskApp {
     private void saveTasks() {
         JsonWriter writer = new JsonWriter("./data/tasks.json");
         try {
-            writer.write(taskList);  // no open/close needed
+            writer.write(taskList); // no open/close needed
             System.out.println("Tasks successfully saved.");
         } catch (RuntimeException e) {
             System.out.println("Failed to save tasks.");
         }
     }
-    
 
     private void loadTasks() {
         JsonReader reader = new JsonReader("./data/tasks.json");

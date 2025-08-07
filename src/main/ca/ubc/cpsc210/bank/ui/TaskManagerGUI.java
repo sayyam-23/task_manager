@@ -1,5 +1,6 @@
 package ca.ubc.cpsc210.bank.ui;
 
+import ca.ubc.cpsc210.bank.model.EventLog;
 import ca.ubc.cpsc210.bank.model.Task;
 import ca.ubc.cpsc210.bank.model.TaskList;
 import persistence.JsonReader;
@@ -26,7 +27,7 @@ public class TaskManagerGUI extends JFrame implements ActionListener {
 
     /**
      * Creates the Task Manager GUI window.
-     * Loads the welcome screen first, sets up file saving/loading, 
+     * Loads the welcome screen first, sets up file saving/loading,
      * and prepares the task management screen.
      */
     public TaskManagerGUI() {
@@ -36,12 +37,12 @@ public class TaskManagerGUI extends JFrame implements ActionListener {
         jsonWriter = new JsonWriter("./data/tasks.json");
         jsonReader = new JsonReader("./data/tasks.json");
 
-        setDefaultCloseOperation(DO_NOTHING_ON_CLOSE); 
+        setDefaultCloseOperation(DO_NOTHING_ON_CLOSE);
         setPreferredSize(new Dimension(500, 450));
-        setLayout(new CardLayout()); 
+        setLayout(new CardLayout());
 
-        buildWelcomePanel();   // creates welcome screen
-        buildMainPanel();      // creates task screen
+        buildWelcomePanel(); // creates welcome screen
+        buildMainPanel(); // creates task screen
 
         add(welcomePanel, "WELCOME");
         add(mainPanel, "MAIN");
@@ -86,7 +87,7 @@ public class TaskManagerGUI extends JFrame implements ActionListener {
     }
 
     /**
-     * Sets up the main task manager UI: 
+     * Sets up the main task manager UI:
      * text input, list display, and control buttons.
      */
     private void buildMainPanel() {
@@ -138,8 +139,7 @@ public class TaskManagerGUI extends JFrame implements ActionListener {
                 this,
                 "Load previous tasks?",
                 "Load Tasks",
-                JOptionPane.YES_NO_OPTION
-        );
+                JOptionPane.YES_NO_OPTION);
 
         if (option == JOptionPane.YES_OPTION) {
             try {
@@ -165,12 +165,16 @@ public class TaskManagerGUI extends JFrame implements ActionListener {
                     this,
                     "Save tasks before exiting?",
                     "Save Tasks",
-                    JOptionPane.YES_NO_OPTION
-            );
+                    JOptionPane.YES_NO_OPTION);
             if (option == JOptionPane.YES_OPTION) {
                 jsonWriter.write(taskList);
                 JOptionPane.showMessageDialog(this, "Tasks saved!");
             }
+            System.out.println("Event log:");
+            for (ca.ubc.cpsc210.bank.model.Event ev : EventLog.getInstance()) {
+                System.out.println(ev.toString());
+            }
+
             System.exit(0);
         }
         super.processWindowEvent(e);
